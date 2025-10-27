@@ -1,0 +1,28 @@
+extends ../layout
+
+block content
+  h1 Edit Employee
+  form(method="POST", action=`/employees/edit/${employee.id}`)
+    input(type="hidden", name="id", value=employee.id)
+    .mb-3
+      label.form-label Name *
+      input.form-control(type="text", name="name", value=employee.name, required)
+    .mb-3
+      label.form-label Email
+      input.form-control(type="email", name="email", value=employee.email)
+    .mb-3
+      label.form-label Phone
+      input.form-control(type="tel", name="phone", value=employee.phone)
+    .mb-3
+      label.form-label Branch
+      select.form-select(name="branch_id")
+        option(value="") No Branch
+        each branch in branches
+          option(value=branch.id, selected=employee.branch_id === branch.id)= branch.name
+    .mb-3
+      label.form-label Status
+      select.form-select(name="status")
+        option(value="active", selected=employee.status === 'active') Active
+        option(value="inactive", selected=employee.status === 'inactive') Inactive
+    button.btn.btn-primary(type="submit") Update
+    a.btn.btn-secondary(href="/employees") Cancel

@@ -1,0 +1,37 @@
+extends ../layout
+
+block content
+  h1 Return Asset
+  form(method="POST")
+    .row.mb-3
+      .col-md-4
+        label.form-label Issued Assets *
+        select.form-select(name="asset_id", onchange="updateEmployee(this.value)", required)
+          each asset in issuedAssets
+            option(value=asset.id, data-employee=asset.CurrentEmployee ? asset.CurrentEmployee.id : '')= asset.serial_number + ` (${asset.CurrentEmployee ? asset.CurrentEmployee.name : 'N/A'})`
+      .col-md-4
+        label.form-label Employee
+        input#employeeName.form-control(type="text", readonly)
+        input#employeeId(type="hidden", name="employee_id")
+      .col-md-4
+        label.form-label Reason *
+        select.form-select(name="reason", required)
+          option(value="upgrade") Upgrade
+          option(value="repair") Repair
+          option(value="resignation") Resignation
+          option(value="other") Other
+    button.btn.btn-warning(type="submit") Return Asset
+
+  script.
+    function updateEmployee(assetId) {
+      const select = document.querySelector('select[name="asset_id"]');
+      if (!select) return;
+      const option = select.options[select.selectedIndex];
+      const empName = option.text.split(' (')[1]?.replace(')', '') || 'N/A';
+      document.getElementById('employeeName').value = empName;
+      document.getElementById('employeeId').value = option.getAttribute('data-employee');
+    }
+    // Auto-update on load
+    document.addEventListener('DOMContentLoaded', function() {
+      updateEmployee(document.querySelector('select[name="asset_id"]')?.value || '');
+    });

@@ -1,0 +1,15 @@
+extends ../layout
+
+block content
+  h1 Scrap Asset
+  form(method="POST")
+    .row.mb-3
+      .col-md-6
+        label.form-label Assets *
+        select.form-select(name="asset_id", required)
+          each asset in assets
+            option(value=asset.id)= asset.serial_number + ` - ${asset.AssetCategory.name}`
+      .col-md-6
+        label.form-label Reason *
+        input.form-control(type="text", name="reason", placeholder="e.g., Obsolete, damaged", required)
+    button.btn.btn-danger(type="submit") Scrap Asset

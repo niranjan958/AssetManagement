@@ -1,0 +1,47 @@
+extends ../layout
+
+block content
+  h1 Employee Master
+  .row.mb-3
+    .col-md-4
+      a.btn.btn-primary(href="/employees/add") Add Employee
+    .col-md-8
+      form(method="GET")
+        .input-group
+          input.form-control(type="text", name="search", placeholder="Search by name/email", value=filters.search || '')
+          select.form-select(name="status", style="max-width: 150px;")
+            option(value="") All Status
+            option(value="active", selected=filters.status === 'active') Active
+            option(value="inactive", selected=filters.status === 'inactive') Inactive
+          button.btn.btn-outline-secondary(type="submit") Filter
+  .row
+    .col-12
+      table#employeesTable.table.table-striped
+        thead
+          tr
+            th Name
+            th Email
+            th Phone
+            th Branch
+            th Status
+            th Actions
+        tbody
+          each emp in employees
+            tr
+              td= emp.name
+              td= emp.email || 'N/A'
+              td= emp.phone || 'N/A'
+              td= emp.Branch ? emp.Branch.name : 'N/A'
+              td
+                span(class=`badge bg-${emp.status === 'active' ? 'success' : 'secondary'}`)= emp.status
+              td
+                a.btn.btn-sm.btn-warning(href=`/employees/edit/${emp.id}`) Edit
+
+  script.
+    $(document).ready(function() {
+      $('#employeesTable').DataTable({
+        // Filters for active/inactive, search built-in
+        columnDefs: [{ targets: 4, searchable: false }],  // Status column
+        order: [[0, 'asc']]
+      });
+    });

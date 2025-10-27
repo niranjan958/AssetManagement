@@ -1,0 +1,12 @@
+extends ../layout
+
+block content
+  h1 Add Category
+  form(method="POST", action="/categories/add")
+    .mb-3
+      label.form-label Name *
+      input.form-control(type="text", name="name", required)
+    .mb-3
+      label.form-label Description
+      textarea.form-control(name="description")
+    button.btn.btn-primary(type="submit") Save

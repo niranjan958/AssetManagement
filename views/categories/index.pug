@@ -1,0 +1,22 @@
+extends ../layout
+
+block content
+  h1 Asset Category Master
+  .row.mb-3
+    .col-md-4
+      a.btn.btn-primary(href="/categories/add") Add Category
+  .row
+    .col-12
+      table#categoriesTable.table.table-striped
+        thead
+          tr
+            th Name
+            th Description
+            th Actions
+        tbody
+          each cat in categories
+            tr
+              td= cat.name
+              td= cat.description || 'N/A'
+              td
+                a.btn.btn-sm.btn-warning(href=`/categories/edit/${cat.id}`) Edit

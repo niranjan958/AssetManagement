@@ -1,0 +1,40 @@
+extends ../layout
+
+block content
+  h1 Asset History
+  if assets
+    .row.mb-3
+      .col-md-6
+        select#assetSelect.form-select(onchange="loadHistory(this.value)")
+          option(value="") Select Asset
+          each ast in assets
+            option(value=ast.id)= ast.serial_number + ` (${ast.AssetCategory ? ast.AssetCategory.name : 'N/A'})`
+  else if asset && history
+    .row.mb-3
+      .col-12
+        h2 History for #{asset.serial_number}
+        a.btn.btn-secondary(href="/history") Back to List
+    .row
+      .col-12
+        table#historyTable.table.table-striped
+          thead
+            tr
+              th Event Type
+              th Employee
+              th Date
+              th Reason/Notes
+          tbody
+            each event in history
+              tr
+                td
+                  span.badge(class=`bg-${event.event_type === 'purchased' ? 'info' : event.event_type === 'issued' ? 'warning' : event.event_type === 'returned' ? 'success' : 'danger'}`)= event.event_type
+                td= event.Employee ? event.Employee.name : 'N/A'
+                td= event.event_date.toLocaleString()
+                td= event.reason || event.notes || 'N/A'
+
+  script.
+    function loadHistory(id) {
+      if (id) {
+        window.location.href = `/history/${id}`;
+      }
+    }

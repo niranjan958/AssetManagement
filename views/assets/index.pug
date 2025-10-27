@@ -1,0 +1,52 @@
+extends ../layout
+
+block content
+  h1 Asset Master
+  .row.mb-3
+    .col-md-4
+      a.btn.btn-primary(href="/assets/add") Add Asset
+    .col-md-8
+      form(method="GET")
+        .input-group
+          input.form-control(type="text", name="search", placeholder="Search by make/model", value=filters.search || '')
+          select.form-select(name="category_id", style="max-width: 200px;")
+            option(value="") All Categories
+            each cat in categories
+              option(value=cat.id, selected=filters.category_id == cat.id)= cat.name
+          button.btn.btn-outline-secondary(type="submit") Filter
+  .row
+    .col-12
+      table#assetsTable.table.table-striped
+        thead
+          tr
+            th Serial No
+            th Make
+            th Model
+            th Category
+            th Purchase Date
+            th Value
+            th Branch
+            th Status
+            th Actions
+        tbody
+          each asset in assets
+            tr
+              td= asset.serial_number
+              td= asset.make || 'N/A'
+              td= asset.model || 'N/A'
+              td= asset.AssetCategory ? asset.AssetCategory.name : 'N/A'
+              td= asset.purchase_date
+              td $#{asset.value}
+              td= asset.Branch ? asset.Branch.name : 'N/A'
+              td
+                span(class=`badge bg-${asset.status === 'available' ? 'success' : asset.status === 'issued' ? 'warning' : 'danger'}`)= asset.status
+              td
+                a.btn.btn-sm.btn-warning(href=`/assets/edit/${asset.id}`) Edit
+
+  script.
+    $(document).ready(function() {
+      $('#assetsTable').DataTable({
+        // Search by make/model via global search
+        order: [[0, 'asc']]
+      });
+    });

@@ -1,0 +1,38 @@
+extends ../layout
+
+block content
+  h1 Add Asset
+  form(method="POST", action="/assets/add")
+    .mb-3
+      label.form-label Serial Number *
+      input.form-control(type="text", name="serial_number", required)
+    .mb-3
+      label.form-label Make
+      input.form-control(type="text", name="make")
+    .mb-3
+      label.form-label Model
+      input.form-control(type="text", name="model")
+    .mb-3
+      label.form-label Category *
+      select.form-select(name="category_id", required)
+        each cat in categories
+          option(value=cat.id)= cat.name
+    .mb-3
+      label.form-label Purchase Date *
+      input.form-control(type="date", name="purchase_date", required)
+    .mb-3
+      label.form-label Value *
+      input.form-control(type="number", step="0.01", name="value", required)
+    .mb-3
+      label.form-label Branch
+      select.form-select(name="branch_id")
+        option(value="") No Branch
+        each branch in branches
+          option(value=branch.id)= branch.name
+    .mb-3
+      label.form-label Status
+      select.form-select(name="status")
+        option(value="available") Available
+        option(value="issued") Issued
+        option(value="scrapped") Scrapped
+    button.btn.btn-primary(type="submit") Save

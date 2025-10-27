@@ -1,0 +1,40 @@
+extends ../layout
+
+block content
+  h1 Stock View
+  .row
+    .col-12
+      table#stockTable.table.table-striped
+        thead
+          tr
+            th Serial No
+            th Make/Model
+            th Category
+            th Value
+            th Branch
+        tbody
+          each asset in stockAssets
+            tr
+              td= asset.serial_number
+              td= `${asset.make || ''} ${asset.model || ''}`.trim() || 'N/A'
+              td= asset.AssetCategory ? asset.AssetCategory.name : 'N/A'
+              td $#{asset.value}
+              td= asset.Branch ? asset.Branch.name : 'N/A'
+  .row.mt-4
+    each total in branchTotals
+      .col-md-3
+        .card.text-center
+          .card-header Branch: #{total.Branch ? total.Branch.name : 'Unassigned'}  // FIX: Null check
+          .card-body
+            h5 #{total.dataValues.total_assets} Assets
+            p.text-success Total Value: $#{total.dataValues.total_value || 0}  // FIX: Fallback for value
+  .row.mt-3
+    .col-12
+      .alert.alert-info.text-center Overall Total Value: $#{overallTotal.toFixed(2)}
+
+  script.
+    $(document).ready(function() {
+      $('#stockTable').DataTable({
+        order: [[0, 'asc']]
+      });
+    }); 

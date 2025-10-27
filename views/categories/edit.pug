@@ -1,0 +1,14 @@
+extends ../layout
+
+block content
+  h1 Edit Category
+  form(method="POST", action=`/categories/edit/${category.id}`)
+    input(type="hidden", name="id", value=category.id)
+    .mb-3
+      label.form-label Name *
+      input.form-control(type="text", name="name", value=category.name, required)
+    .mb-3
+      label.form-label Description
+      textarea.form-control(name="description")= category.description
+    button.btn.btn-primary(type="submit") Update
+    a.btn.btn-secondary(href="/categories") Cancel

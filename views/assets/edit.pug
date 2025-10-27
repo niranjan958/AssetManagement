@@ -1,0 +1,40 @@
+extends ../layout
+
+block content
+  h1 Edit Asset
+  form(method="POST", action=`/assets/edit/${asset.id}`)
+    input(type="hidden", name="id", value=asset.id)
+    .mb-3
+      label.form-label Serial Number *
+      input.form-control(type="text", name="serial_number", value=asset.serial_number, required)
+    .mb-3
+      label.form-label Make
+      input.form-control(type="text", name="make", value=asset.make)
+    .mb-3
+      label.form-label Model
+      input.form-control(type="text", name="model", value=asset.model)
+    .mb-3
+      label.form-label Category *
+      select.form-select(name="category_id", required)
+        each cat in categories
+          option(value=cat.id, selected=asset.category_id === cat.id)= cat.name
+    .mb-3
+      label.form-label Purchase Date *
+      input.form-control(type="date", name="purchase_date", value=asset.purchase_date, required)
+    .mb-3
+      label.form-label Value *
+      input.form-control(type="number", step="0.01", name="value", value=asset.value, required)
+    .mb-3
+      label.form-label Branch
+      select.form-select(name="branch_id")
+        option(value="") No Branch
+        each branch in branches
+          option(value=branch.id, selected=asset.branch_id === branch.id)= branch.name
+    .mb-3
+      label.form-label Status
+      select.form-select(name="status")
+        option(value="available", selected=asset.status === 'available') Available
+        option(value="issued", selected=asset.status === 'issued') Issued
+        option(value="scrapped", selected=asset.status === 'scrapped') Scrapped
+    button.btn.btn-primary(type="submit") Update
+    a.btn.btn-secondary(href="/assets") Cancel

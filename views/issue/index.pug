@@ -1,0 +1,17 @@
+extends ../layout
+
+block content
+  h1 Issue Asset
+  form(method="POST")
+    .row.mb-3
+      .col-md-6
+        label.form-label Available Assets *
+        select.form-select(name="asset_id", required)
+          each asset in availableAssets
+            option(value=asset.id)= `${asset.serial_number} - ${asset.make || ''} ${asset.model || ''} (${asset.AssetCategory.name})`
+      .col-md-6
+        label.form-label Employee *
+        select.form-select(name="employee_id", required)
+          each emp in employees
+            option(value=emp.id)= emp.name + (emp.email ? ` (${emp.email})` : '')
+    button.btn.btn-success(type="submit") Issue Asset
